@@ -1,0 +1,21 @@
+# Credenciales y archivos locales
+.env
+.env.*
+!.env.example
+*.secret
+
+# Maven y Java
+/target/
+**/target/
+*.class
+
+# IDE / sistema
+/nbproject/private/
+**/nbproject/private/
+/.idea/
+**/.idea/
+*.iml
+.DS_Store
+
+# Archivos de ejecucion
+*.log
