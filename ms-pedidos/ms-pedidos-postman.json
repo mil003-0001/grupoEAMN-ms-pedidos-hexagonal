@@ -1,0 +1,131 @@
+{
+  "info": {
+    "_postman_id": "50324378-1e11-45dc-a54a-ea54bc7e43ba",
+    "name": "ms-pedidos - Pruebas API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59098295",
+    "_collection_link": "https://go.postman.co/collection/59098295-50324378-1e11-45dc-a54a-ea54bc7e43ba?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Registrar pedido válido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El pedido se registra correctamente\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"La respuesta contiene el pedido registrado\", function () {\r\n    const pedido = pm.response.json();\r\n\r\n    pm.expect(pedido).to.have.property(\"id\");\r\n    pm.expect(pedido.cantidad).to.eql(3);\r\n    pm.expect(Number(pedido.precioUnitario)).to.eql(25.50);\r\n    pm.expect(Number(pedido.total)).to.eql(76.50);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"cantidad\": 3,\r\n  \"precioUnitario\": 25.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pedidos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pedidos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Validar cantidad incorrecta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Rechaza una cantidad igual a cero\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"La respuesta indica Bad Request\", function () {\r\n    const respuesta = pm.response.json();\r\n\r\n    pm.expect(respuesta.status).to.eql(400);\r\n    pm.expect(respuesta.error).to.eql(\"Bad Request\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"cantidad\": 0,\r\n  \"precioUnitario\": 25.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pedidos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pedidos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Validar precio negativo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Rechaza un precio negativo\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"La respuesta indica Bad Request\", function () {\r\n    const respuesta = pm.response.json();\r\n\r\n    pm.expect(respuesta.status).to.eql(400);\r\n    pm.expect(respuesta.error).to.eql(\"Bad Request\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"cantidad\": 3,\r\n  \"precioUnitario\": -10.00\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pedidos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pedidos"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
